@@ -86,8 +86,8 @@ A professional-grade web security scanner with an interactive Streamlit UI. Cove
 ### Install
 
 ```bash
-git clone https://github.com/zwanski2019/xss-hunter-pro.git
-cd xss-hunter-pro
+git clone https://github.com/zwanski2019/zwanski-xss-hunter-v2.git
+cd zwanski-xss-hunter-v2
 pip install -r requirements.txt
 ```
 
@@ -207,7 +207,11 @@ A reflected string, changed response, or AI-generated explanation is not by itse
 
 ## Configuration and secrets
 
-Keep OpenRouter credentials in Streamlit's local secrets configuration. Never commit `.streamlit/secrets.toml`, API keys, cookies, or live engagement data. Rotate any credential that has been committed or exposed.
+The AI feature reads the key from the sidebar password field, which is prefilled from the `OPENROUTER_API_KEY` environment variable when set. A local Streamlit secrets file is not currently read by this app. Never commit API keys, cookies, or live engagement data. Rotate any credential that has been committed or exposed.
+
+## Report export and redaction
+
+The report editor is a drafting aid; edits in that editor do not change the Markdown download. Before sharing, open the downloaded Markdown in a text editor, manually remove session tokens, personal data, private hostnames, response excerpts, and other sensitive evidence, then save and inspect the redacted copy. JSON export serializes the original findings and does not inherit those manual edits, so inspect and redact JSON separately before sharing. Never upload an unreviewed report from a private engagement.
 
 ## Contributing
 
