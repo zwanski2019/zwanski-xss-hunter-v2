@@ -86,8 +86,8 @@ A professional-grade web security scanner with an interactive Streamlit UI. Cove
 ### Install
 
 ```bash
-git clone https://github.com/zwanski2019/xss-hunter-pro.git
-cd xss-hunter-pro
+git clone https://github.com/zwanski2019/zwanski-xss-hunter-v2.git
+cd zwanski-xss-hunter-v2
 pip install -r requirements.txt
 ```
 
@@ -99,10 +99,11 @@ streamlit run xss_hunter_v2.py
 
 ### Configure AI (Optional)
 
-Set your OpenRouter API key via the sidebar or environment variable:
+AI analysis is optional. You can enter a key in the app's password field or provide it through the `OPENROUTER_API_KEY` environment variable. To use Streamlit secrets locally, copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and replace the placeholder. The local secrets file is ignored by Git and must never be committed.
+
+Start the app with:
 
 ```bash
-export OPENROUTER_API_KEY="sk-or-v1-your-key-here"
 streamlit run xss_hunter_v2.py
 ```
 
