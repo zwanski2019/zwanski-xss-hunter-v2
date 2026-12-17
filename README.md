@@ -198,3 +198,23 @@ This tool is designed for **authorized security testing only**. Before scanning 
 ## License
 
 MIT — see [LICENSE](LICENSE) for details.
+
+## Authorization, safety and result quality
+
+Use the scanner only against applications and accounts you own or are explicitly authorized to test. Confirm the exact in-scope host, paths, test accounts, and permitted test intensity before scanning. Do not run password-reset or account-takeover checks against real users; use dedicated test accounts and a program-approved procedure. Keep request rates low and stop if the target becomes unstable.
+
+A reflected string, changed response, or AI-generated explanation is not by itself proof of exploitable XSS or account takeover. Validate the execution context and impact with a harmless proof on a controlled test account. Review AI output manually and redact session tokens, personal data, and response bodies before exporting reports.
+
+## Configuration and secrets
+
+Keep OpenRouter credentials in Streamlit's local secrets configuration. Never commit `.streamlit/secrets.toml`, API keys, cookies, or live engagement data. Rotate any credential that has been committed or exposed.
+
+## Contributing
+
+Include a minimal local fixture, browser and Python versions, sanitized request/response evidence, and a regression test where possible. Do not submit payloads or reproductions against third-party targets without authorization.
+
+## Project discovery
+
+Suggested GitHub topics: xss, web-security, application-security, bug-bounty, streamlit, python
+
+For issues, include a minimal reproduction, relevant version information, and sanitized evidence. Please read the license before reuse or redistribution.
