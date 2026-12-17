@@ -199,3 +199,27 @@ This tool is designed for **authorized security testing only**. Before scanning 
 ## License
 
 MIT — see [LICENSE](LICENSE) for details.
+
+## Authorization, safety and result quality
+
+Use the scanner only against applications and accounts you own or are explicitly authorized to test. Confirm the exact in-scope host, paths, test accounts, and permitted test intensity before scanning. Do not run password-reset or account-takeover checks against real users; use dedicated test accounts and a program-approved procedure. Keep request rates low and stop if the target becomes unstable.
+
+A reflected string, changed response, or AI-generated explanation is not by itself proof of exploitable XSS or account takeover. Validate the execution context and impact with a harmless proof on a controlled test account. Review AI output manually and redact session tokens, personal data, and response bodies before exporting reports.
+
+## Configuration and secrets
+
+The AI feature reads the key from the sidebar password field, which is prefilled from the `OPENROUTER_API_KEY` environment variable when set. A local Streamlit secrets file is not currently read by this app. Never commit API keys, cookies, or live engagement data. Rotate any credential that has been committed or exposed.
+
+## Report export and redaction
+
+The report editor is a drafting aid; edits in that editor do not change the Markdown download. Before sharing, open the downloaded Markdown in a text editor, manually remove session tokens, personal data, private hostnames, response excerpts, and other sensitive evidence, then save and inspect the redacted copy. JSON export serializes the original findings and does not inherit those manual edits, so inspect and redact JSON separately before sharing. Never upload an unreviewed report from a private engagement.
+
+## Contributing
+
+Include a minimal local fixture, browser and Python versions, sanitized request/response evidence, and a regression test where possible. Do not submit payloads or reproductions against third-party targets without authorization.
+
+## Project discovery
+
+Suggested GitHub topics: xss, web-security, application-security, bug-bounty, streamlit, python
+
+For issues, include a minimal reproduction, relevant version information, and sanitized evidence. Please read the license before reuse or redistribution.
