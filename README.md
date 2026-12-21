@@ -7,7 +7,6 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](requirements.txt)
 [![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B.svg)](https://zwanski-xss-hunter-v2.streamlit.app/)
-[![CI](https://github.com/zwanski2019/zwanski-xss-hunter-v2/actions/workflows/ci.yml/badge.svg)](https://github.com/zwanski2019/zwanski-xss-hunter-v2/actions/workflows/ci.yml)
 [![Last commit](https://img.shields.io/github/last-commit/zwanski2019/zwanski-xss-hunter-v2)](https://github.com/zwanski2019/zwanski-xss-hunter-v2/commits/main)
 [![GitHub stars](https://img.shields.io/github/stars/zwanski2019/zwanski-xss-hunter-v2?style=social)](https://github.com/zwanski2019/zwanski-xss-hunter-v2/stargazers)
 
