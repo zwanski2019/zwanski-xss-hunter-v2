@@ -1,225 +1,131 @@
-# ⚡ XSS Hunter Pro v2 — by zwanski
+<p align="center"><img src="assets/banner.svg" alt="XSS Hunter Pro v2" width="720"></p>
 
-> Advanced web vulnerability scanner for authorized bug bounty testing. Built by a hunter, for hunters.
+# XSS Hunter Pro v2
 
-[![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io)
-[![Python](https://img.shields.io/badge/Python-3.9+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
-[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
+**A Streamlit workbench for authorised web testing: reflected/DOM XSS fuzzing, CORS and security-header audits, password-reset account-takeover checks, a payload lab and report drafts for HackerOne, Bugcrowd and Bug Bounty Switzerland.** Built by a bug bounty hunter for hunters who want one window instead of five scripts.
 
-![XSS Hunter Pro v2](https://img.shields.io/badge/version-2.0-00f0a0?style=flat-square)
-![Modules](https://img.shields.io/badge/modules-8-blue?style=flat-square)
-![Payloads](https://img.shields.io/badge/payloads-150+-red?style=flat-square)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](requirements.txt)
+[![Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B.svg)](https://zwanski-xss-hunter-v2.streamlit.app/)
+[![CI](https://github.com/zwanski2019/zwanski-xss-hunter-v2/actions/workflows/ci.yml/badge.svg)](https://github.com/zwanski2019/zwanski-xss-hunter-v2/actions/workflows/ci.yml)
+[![Last commit](https://img.shields.io/github/last-commit/zwanski2019/zwanski-xss-hunter-v2)](https://github.com/zwanski2019/zwanski-xss-hunter-v2/commits/main)
+[![GitHub stars](https://img.shields.io/github/stars/zwanski2019/zwanski-xss-hunter-v2?style=social)](https://github.com/zwanski2019/zwanski-xss-hunter-v2/stargazers)
 
----
+[Features](#features) • [Install](#install) • [Usage](#usage) • [How it works](#how-it-works) • [Contributing](#contributing)
 
-## What is this?
+**Live app:** [zwanski-xss-hunter-v2.streamlit.app](https://zwanski-xss-hunter-v2.streamlit.app/)
 
-A professional-grade web security scanner with an interactive Streamlit UI. Covers XSS (reflected, stored, DOM, blind), CORS misconfigurations, security header auditing, password reset ATO testing, and AI-powered analysis via OpenRouter.
+![Scanner engine run against the bundled local fixture](assets/demo.svg)
 
-**Not a toy scanner.** This is built from real bug bounty experience across HackerOne, Bugcrowd, and Bug Bounty Switzerland programs.
-
----
+<sub>Real output of the scanner engine (the same functions the UI calls) against the deliberately vulnerable page in [`examples/fixture_server.py`](examples/fixture_server.py), which binds to 127.0.0.1. Reproduce it with the two commands at the top.</sub>
 
 ## Features
 
-### 🎯 XSS Scanner
-- **150+ payloads** across 10 categories (reflected, event handlers, SVG, attribute breakout, DOM, WAF bypass, template injection, blind OOB, polyglots)
-- **8 reflection contexts** detected: script, event-handler, url-attribute, quoted-attribute, html-body, css, comment, partial
-- **Smart payload mutation engine** — auto-generates WAF bypass variants when WAF is detected
-- **Concurrent scanning** with configurable thread pool
-- **Scope validator** — prevents accidental out-of-scope requests
-- **Response diffing** — baseline comparison for accurate reflection detection
+**XSS scanner**
+- 78 payloads in 9 categories: basic reflected, event handlers, SVG, attribute breakout, DOM probes, WAF bypass, JSON/template breakout, blind XSS (OOB) and polyglots, plus 12 header-injection vectors (User-Agent, Referer, X-Forwarded-*, Origin and more).
+- Context-aware reflection check: script, event handler, URL attribute, quoted attribute, HTML body, CSS and comment contexts, with encoded and partial reflections scored lower.
+- Baseline response diffing and a confidence score per finding (MEDIUM ≥ 40, HIGH ≥ 70, CRITICAL ≥ 90).
+- WAF fingerprinting for 13 vendors (Cloudflare, AWS WAF, Akamai, Imperva, Sucuri, F5 BIG-IP, Fastly, ModSecurity and others); in Stealth mode a mutation engine adds bypass variants for the detected WAF.
+- Threaded fuzzing with a configurable delay, a scope allowlist (`target.com, *.target.com`) and extra headers for your program's tracking header.
+- DOM XSS source-to-sink analysis (14 sources, 19 sinks) and parameter discovery from inline JavaScript.
 
-### 🛡️ Security Header Audit
-- Content-Security-Policy analysis (unsafe-inline, unsafe-eval, data:, wildcards)
-- CORS header inspection
-- Cookie flag analysis (HttpOnly, Secure, SameSite)
-- HSTS, X-Frame-Options, X-Content-Type-Options
-- Actionable findings with severity ratings
+**Other checks**
+- **Security headers:** CSP (`unsafe-inline`, `unsafe-eval`, `data:`, wildcards), X-Frame-Options, X-Content-Type-Options, HSTS, CORS headers and cookie flags (HttpOnly, Secure, SameSite).
+- **CORS:** five active origin tests (arbitrary origin, prefix/suffix tricks, self, `null`), flagged CRITICAL when reflected with credentials.
+- **Password-reset ATO:** email parameter manipulation (arrays, separators, CRLF), HTTP parameter pollution, JSON key injection, Host header poisoning, token reuse, IDOR on reset endpoints, rate-limit bypass and email canonicalisation (plus addressing, dots, homoglyphs).
 
-### 🔗 CORS Misconfiguration Scanner
-- Active origin reflection testing with 5 vectors
-- Detects reflected origins with credentials (Critical)
-- Null origin bypass detection
-- Wildcard CORS identification
+**Workflow**
+- **Payload lab:** encoder/decoder (HTML entities, URL, double URL, Base64, Unicode, hex, charcode), blind XSS builder, WAF bypass generator and a searchable payload library.
+- **Reports:** HackerOne, Bugcrowd, Bug Bounty Switzerland and generic Markdown templates, Markdown and JSON download.
+- **AI assist (optional):** OpenRouter models for finding analysis, payload ideas and report drafts. Bring your own key.
+- **Cheatsheet:** context guide, WAF evasion matrix, CSP bypass notes, DOM source/sink reference and a report-quality checklist.
 
-### 🔐 Password Reset ATO Module
-- **Email parameter manipulation** (array injection, separator abuse, CRLF)
-- **HTTP parameter pollution** (duplicate params, mixed arrays)
-- **JSON key injection** (duplicate keys, nested objects, backup_email)
-- **Host header poisoning** (X-Forwarded-Host, X-Original-Host, Forwarded)
-- **Token reuse testing**
-- **IDOR on reset endpoints** (user_id manipulation)
-- **Rate limit bypass** (IP header spoofing)
-- **Email canonicalization bypass** (plus addressing, dots, unicode homoglyphs)
+## Install
 
-### 🤖 AI Analysis (OpenRouter)
-- AI-powered vulnerability analysis and exploitation guidance
-- Smart payload suggestions based on detected context and WAF
-- Report writing assistance
-- Uses OpenRouter API (bring your own key)
-
-### 🧬 Payload Lab
-- Encoder/decoder (HTML entities, URL, double URL, base64, unicode, hex, charcode)
-- Blind XSS builder with configurable exfiltration
-- WAF bypass mutation generator
-- Full searchable payload library
-
-### 📊 Report Generator
-- HackerOne format
-- Bugcrowd format
-- Bug Bounty Switzerland format
-- Generic markdown
-- JSON/CSV export
-
-### 📖 Cheatsheet
-- Context detection guide
-- WAF evasion matrix
-- CSP bypass strategies
-- DOM XSS source-sink reference
-- Report quality checklist
-
----
-
-## Quick Start
-
-### Install
+Python 3.10+.
 
 ```bash
 git clone https://github.com/zwanski2019/zwanski-xss-hunter-v2.git
 cd zwanski-xss-hunter-v2
+python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
-```
-
-### Run
-
-```bash
 streamlit run xss_hunter_v2.py
 ```
 
-### Configure AI (Optional)
+The app opens at `http://localhost:8501`. No install needed to look around: the [live app](https://zwanski-xss-hunter-v2.streamlit.app/) runs the same code.
 
-AI analysis is optional. You can enter a key in the app's password field or provide it through the `OPENROUTER_API_KEY` environment variable. To use Streamlit secrets locally, copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` and replace the placeholder. The local secrets file is ignored by Git and must never be committed.
-
-Start the app with:
-
-```bash
-streamlit run xss_hunter_v2.py
-```
-
----
+**AI (optional).** Set `OPENROUTER_API_KEY` in your environment before starting, or paste a key into the sidebar's password field. The app does not read `.streamlit/secrets.toml`; [`.streamlit/secrets.toml.example`](.streamlit/secrets.toml.example) is only a template, and `.streamlit/secrets.toml` is git-ignored. Never commit keys.
 
 ## Usage
 
-### Basic XSS Scan
-1. Enter target URL with parameters: `https://target.com/search?q=test`
-2. Select scan mode (Quick / Standard / Deep / Stealth)
-3. Choose payload categories
-4. Click **START SCAN**
+**Try it safely first.** Start the bundled fixture and point the scanner at it:
 
-### Password Reset ATO Testing
-1. Go to **🔐 Reset ATO** in the sidebar
-2. Enter the password reset endpoint URL
-3. Set victim and attacker emails
-4. Select test categories
-5. Click **RUN TESTS**
-
-### CORS Testing
-1. Go to **🔗 CORS Checker**
-2. Enter an API endpoint URL
-3. Click **Test CORS**
-
-### AI Analysis
-1. Go to **🤖 AI Assist**
-2. Enter your OpenRouter API key (or set env var)
-3. Paste a finding or describe a scenario
-4. Get exploitation guidance, payload suggestions, or report drafts
-
----
-
-## Scan Modes
-
-| Mode | What it does | Speed |
-|------|-------------|-------|
-| **Quick** | URL parameter fuzzing only | Fast |
-| **Standard** | URL params + HTML form fuzzing | Medium |
-| **Deep** | URL + Forms + Headers + Crawl + DOM analysis | Slow |
-| **Stealth** | Deep + WAF bypass mutations + extra delay | Slowest |
-
----
-
-## Tech Stack
-
-- **Python 3.9+**
-- **Streamlit** — Interactive web UI
-- **Requests** — HTTP client
-- **Pandas** — Data handling and export
-- **OpenRouter API** — AI-powered analysis (optional)
-- **Threading** — Concurrent scanning
-
----
-
-## Project Structure
-
-```
-xss-hunter-pro/
-├── xss_hunter_v2.py      # Main application
-├── requirements.txt       # Dependencies
-├── README.md             # This file
-├── .env.example          # Environment variable template
-└── LICENSE               # MIT License
+```bash
+python examples/fixture_server.py &          # vulnerable test page on 127.0.0.1:8088
+streamlit run xss_hunter_v2.py               # then scan http://127.0.0.1:8088/search?q=test
+python examples/demo_engine.py "http://127.0.0.1:8088/search?q=test"   # or run the engine headless
 ```
 
----
+**XSS scan.** 🎯 Scanner → enter a URL with parameters (`https://target.example/search?q=test`) → pick a mode and payload categories → fill *Scope* and *Extra Headers* → **START SCAN**.
 
-## Responsible Use
+| Mode | What it tests | Speed |
+|------|---------------|-------|
+| Quick | URL parameters | fast |
+| Standard | URL parameters + HTML forms | medium |
+| Deep | URL + forms + header injection + crawled links | slow |
+| Stealth | Deep + WAF bypass mutations for the detected WAF (raise the delay slider too) | slowest |
 
-This tool is designed for **authorized security testing only**. Before scanning any target:
+Every mode starts with WAF detection and a DOM source/sink pass over the page. The delay slider (0 to 2000 ms) and thread count apply to all modes.
 
-- ✅ Ensure you have written authorization or the target is in a bug bounty program scope
-- ✅ Use the scope validator to prevent out-of-scope requests
-- ✅ Respect rate limits (configurable delay between requests)
-- ✅ Add your bug bounty tracking header in Extra Headers
-- ❌ Never scan targets without permission
-- ❌ Never use findings for unauthorized access
+**Password-reset ATO.** 🔐 Reset ATO → reset endpoint URL → victim and attacker emails (your own test accounts) → pick test categories → **RUN TESTS**.
 
----
+**CORS.** 🔗 CORS Checker → API endpoint → **Test CORS**.
 
-## Author
+**AI.** 🤖 AI Assist → paste a finding or describe a scenario → analysis, payload suggestions or a report draft.
 
-**Mohamed Ibrahim** (zwanski)
-- 🌐 [zwanski.bio](https://zwanski.bio)
-- 🐛 [HackerOne](https://hackerone.com/zwanski)
-- 🐛 [Bugcrowd](https://bugcrowd.com/zwanski)
-- 🐛 [Bug Bounty Switzerland](https://bugbounty.ch)
-- 🐙 [GitHub](https://github.com/zwanski2019)
+**Report.** 📋 Findings collects everything from the session; 📊 Report renders it in the template you pick.
 
----
+## How it works
 
-## License
+One Python file (`xss_hunter_v2.py`): a `requests` session with your cookies and headers, a scope check before every target, then per-module test functions (`fuzz_url_params`, `fuzz_forms`, `fuzz_headers`, `check_cors`, `audit_security_headers`, `test_reset_*`). The fuzzer sends a baseline request, injects each payload into each parameter from a thread pool, and scores the response by where and how the payload comes back. Findings live in Streamlit session state, so they stay in the browser session and are never sent anywhere unless you use AI assist, which sends the text you submit to OpenRouter.
 
-MIT — see [LICENSE](LICENSE) for details.
+Note: requests are sent with TLS verification off (`verify=False`) so self-signed staging hosts work. Keep that in mind on untrusted networks.
 
-## Authorization, safety and result quality
+## Authorised use only
 
-Use the scanner only against applications and accounts you own or are explicitly authorized to test. Confirm the exact in-scope host, paths, test accounts, and permitted test intensity before scanning. Do not run password-reset or account-takeover checks against real users; use dedicated test accounts and a program-approved procedure. Keep request rates low and stop if the target becomes unstable.
+Scan only applications and accounts you own or are explicitly authorised to test, within the program's scope and rate limits. Run password-reset checks only against your own test accounts, never real users.
 
-A reflected string, changed response, or AI-generated explanation is not by itself proof of exploitable XSS or account takeover. Validate the execution context and impact with a harmless proof on a controlled test account. Review AI output manually and redact session tokens, personal data, and response bodies before exporting reports.
+<details>
+<summary><b>Safety, result quality and report redaction</b></summary>
 
-## Configuration and secrets
+Confirm the exact in-scope host, paths, test accounts and permitted intensity before scanning. Keep request rates low and stop if the target becomes unstable.
 
-The AI feature reads the key from the sidebar password field, which is prefilled from the `OPENROUTER_API_KEY` environment variable when set. A local Streamlit secrets file is not currently read by this app. Never commit API keys, cookies, or live engagement data. Rotate any credential that has been committed or exposed.
+A reflected string, changed response or AI-generated explanation is not by itself proof of exploitable XSS or account takeover. Validate the execution context and impact with a harmless proof on a controlled test account. Review AI output manually and redact session tokens, personal data and response bodies before exporting reports.
 
-## Report export and redaction
+The report editor is a drafting aid: edits in that editor do not change the Markdown download. Before sharing, open the downloaded Markdown in a text editor, remove session tokens, personal data, private hostnames, response excerpts and other sensitive evidence, then save and inspect the redacted copy. JSON export serialises the original findings and does not inherit those edits, so redact it separately. Never upload an unreviewed report from a private engagement.
 
-The report editor is a drafting aid; edits in that editor do not change the Markdown download. Before sharing, open the downloaded Markdown in a text editor, manually remove session tokens, personal data, private hostnames, response excerpts, and other sensitive evidence, then save and inspect the redacted copy. JSON export serializes the original findings and does not inherit those manual edits, so inspect and redact JSON separately before sharing. Never upload an unreviewed report from a private engagement.
+Never commit API keys, cookies or live engagement data. Rotate any credential that has been committed or exposed.
+
+</details>
 
 ## Contributing
 
-Include a minimal local fixture, browser and Python versions, sanitized request/response evidence, and a regression test where possible. Do not submit payloads or reproductions against third-party targets without authorization.
+Issues and PRs are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Include a minimal local reproduction (the fixture server is a good base), sanitized evidence and a test where possible. Security issues in the tool itself go through [private vulnerability reporting](SECURITY.md).
 
-## Project discovery
+## Author
 
-Suggested GitHub topics: xss, web-security, application-security, bug-bounty, streamlit, python
+Mohamed Zwanski ([@zwanski2019](https://github.com/zwanski2019)) · [zwanski.bio](https://zwanski.bio) · [HackerOne](https://hackerone.com/zwanski) · [Bugcrowd](https://bugcrowd.com/zwanski)
 
-For issues, include a minimal reproduction, relevant version information, and sanitized evidence. Please read the license before reuse or redistribution.
+## More tools by @zwanski2019
+
+- [huntleash](https://github.com/zwanski2019/huntleash): scope firewall for AI hacking agents: live bug bounty scope enforced at the hook, the proxy and MCP
+- [forkgap](https://github.com/zwanski2019/forkgap): find the forks, release branches and vendored copies a security fix never reached
+- [patchsiblings](https://github.com/zwanski2019/patchsiblings): learn bug patterns from a repo's own security fixes and find the unfixed siblings at HEAD
+- [racepwn](https://github.com/zwanski2019/racepwn): HTTP/2 single-packet race condition harness (last-byte sync)
+- [ssrfmap](https://github.com/zwanski2019/ssrfmap): blind SSRF detection with Interactsh out-of-band callback correlation
+- [subtak](https://github.com/zwanski2019/subtak): subdomain takeover verification scanner
+- [routez](https://github.com/zwanski2019/routez): API route fuzzer with a recon playbook engine and web GUI
+
+## License
+
+MIT © Mohamed Zwanski ([@zwanski2019](https://github.com/zwanski2019))

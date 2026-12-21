@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="220" viewBox="0 0 1000 220" role="img" aria-label="XSS Hunter Pro v2: XSS, CORS, header and reset-ATO testing in one Streamlit app">
+<rect width="1000" height="220" rx="14" fill="#0d1117"/>
+<rect x="0" y="0" width="1000" height="6" rx="3" fill="#7ee787"/>
+<text x="500.0" y="115" text-anchor="middle" font-family="JetBrains Mono,Fira Code,DejaVu Sans Mono,Menlo,Consolas,monospace" font-size="56" font-weight="700" fill="#e6edf3">XSS Hunter Pro v2</text>
+<text x="500.0" y="165" text-anchor="middle" font-family="Inter,Segoe UI,Helvetica,Arial,sans-serif" font-size="22" fill="#8b949e">XSS, CORS, header and reset-ATO testing in one Streamlit app</text>
+</svg>
